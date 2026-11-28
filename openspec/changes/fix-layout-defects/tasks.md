@@ -12,14 +12,14 @@
 
 ## 2. Implementation (Frontend)
 
-- [ ] 2.1 `apps/web/src/pages/HostUpcomingPage.tsx`: wrap the table title and guest email in `max-w-[18rem]` and `max-w-[14rem]` boxes with `[overflow-wrap:anywhere]`
-- [ ] 2.2 `apps/web/src/pages/AdminListingsPage.tsx`: `sm:hidden` to `md:hidden` on the card list and `sm:block` to `md:block` on the table container; leave the action classes unchanged
-- [ ] 2.3 `apps/web/src/components/DateRangePicker.tsx`: move the colour variables from the wrapper `div` to the `DayPicker` `style` prop
-- [ ] 2.4 Centre the calendar in the booking panel (`DateRangePicker.tsx` or `ListingDetailPage.tsx`), keeping the `.rdp-root` day sizing classes working
+- [x] 2.1 `apps/web/src/pages/HostUpcomingPage.tsx`: wrap the table title and guest email in `max-w-[18rem]` and `max-w-[14rem]` boxes with `[overflow-wrap:anywhere]`
+- [x] 2.2 `apps/web/src/pages/AdminListingsPage.tsx`: `sm:hidden` to `md:hidden` on the card list and `sm:block` to `md:block` on the table container; leave the action classes unchanged
+- [x] 2.3 `apps/web/src/components/DateRangePicker.tsx`: move the colour variables from the wrapper `div` to the `DayPicker` `style` prop
+- [x] 2.4 Centre the calendar in the booking panel (`DateRangePicker.tsx` or `ListingDetailPage.tsx`), keeping the `.rdp-root` day sizing classes working
 
 ## 3. Docs and verification
 
-- [ ] 3.1 `apps/web/DESIGN.md`: record the admin listings `md` switch (users stays `sm`), the host table wrapping, and the calendar colours, their placement on the calendar root and the centring
-- [ ] 3.2 DESIGN.md check: verify the result against the Ember Text, No White and long-string rules, with screenshots at 360, 767 and 1440
-- [ ] 3.3 Confirm `admin-identity`, `host-identity`, `listing-detail-identity`, `us-8.2-admin-listings` and `button-link-variants` e2e specs stay green without edits
-- [ ] 3.4 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate fix-layout-defects --strict`
+- [x] 3.1 `apps/web/DESIGN.md`: record the admin listings `md` switch (users stays `sm`), the host table wrapping, and the calendar colours, their placement on the calendar root and the centring
+- [x] 3.2 DESIGN.md check: verify the result against the Ember Text, No White and long-string rules, with screenshots at 360, 767 and 1440
+- [x] 3.3 Confirm `admin-identity`, `host-identity`, `listing-detail-identity`, `us-8.2-admin-listings` and `button-link-variants` e2e specs stay green without edits
+- [x] 3.4 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate fix-layout-defects --strict`
