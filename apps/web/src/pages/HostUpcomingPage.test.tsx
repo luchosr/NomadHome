@@ -141,6 +141,21 @@ describe("HostUpcomingPage identity: heading and table", () => {
     expect(container).toHaveClass("hidden", "sm:block");
   });
 
+  it("wraps the title and guest email in capped overflow-wrap:anywhere boxes", async () => {
+    const { container } = renderPage();
+    await loaded();
+    const row = required(container.querySelector("tbody tr"), "body row");
+    const cells = Array.from(row.querySelectorAll("td"));
+    const expected: [number, string][] = [
+      [0, "max-w-[18rem]"],
+      [1, "max-w-[14rem]"],
+    ];
+    for (const [i, cap] of expected) {
+      const box = required(cells[i]?.querySelector("div") ?? null, `wrapper in cell ${i}`);
+      expect(box).toHaveClass(cap, "[overflow-wrap:anywhere]");
+    }
+  });
+
   it("amount cells use tabular figures", async () => {
     renderPage();
     await loaded();

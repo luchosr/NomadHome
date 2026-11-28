@@ -2,13 +2,13 @@
 
 ## 1. Red tests (QA)
 
-- [ ] 1.1 `apps/web/e2e/layout-defects.spec.ts` (new), host bookings: with an unbroken title (about 100 characters) and guest email (about 120) at 1440x900, assert the table container does not scroll horizontally, every header and cell is inside it, and both strings wrap
-- [ ] 1.2 Same file, admin listings: at 640 and 767 the cards show, the table is hidden and neither the document nor the list scrolls horizontally; at 768 the table shows and the cards are hidden. Guard: the users page shows its table at 640
-- [ ] 1.3 Same file, calendar colours: as a guest with a selected multi-night range, assert computed ember background and border and ink text on range start and end, stone on middle days and ember arrow fill; with no selection, today's text is ink
-- [ ] 1.4 Same file, calendar layout: at 360, 767 and 1440 the left and right gaps inside the panel body differ by at most 1px and there is no document overflow; day cell and button are 40px/38px at 360 and 44px/42px at 1440 (the sizing assertions are guards and pass today)
-- [ ] 1.5 `apps/web/src/pages/AdminListingsPage.test.tsx`: change the layout class assertions to `md:block` and `md:hidden`; keep the `w-full sm:w-auto` action assertion
-- [ ] 1.6 `apps/web/src/pages/HostUpcomingPage.test.tsx`: assert the title and email boxes carry their `max-w-[…]` cap and `[overflow-wrap:anywhere]`
-- [ ] 1.7 Run the new and changed tests and confirm the non-guard assertions fail for the expected reason
+- [x] 1.1 `apps/web/e2e/layout-defects.spec.ts` (new), host bookings: with an unbroken title (about 100 characters) and guest email (about 120) at 1440x900, assert the table container does not scroll horizontally, every header and cell is inside it, and both strings wrap
+- [x] 1.2 Same file, admin listings: at 640 and 767 the cards show, the table is hidden and neither the document nor the list scrolls horizontally; at 768 the table shows and the cards are hidden. Guard: the users page shows its table at 640
+- [x] 1.3 Same file, calendar colours: as a guest with a selected multi-night range, assert computed ember background and border and ink text on range start and end, stone on middle days and ember arrow fill; with no selection, today's text is ink
+- [x] 1.4 Same file, calendar layout: at 360, 767 and 1440 the left and right gaps inside the panel body differ by at most 1px and there is no document overflow; day cell and button are 40px/38px at 360 and 44px/42px at 1440 (the sizing assertions are guards and pass today)
+- [x] 1.5 `apps/web/src/pages/AdminListingsPage.test.tsx`: change the layout class assertions to `md:block` and `md:hidden`; keep the `w-full sm:w-auto` action assertion
+- [x] 1.6 `apps/web/src/pages/HostUpcomingPage.test.tsx`: assert the title and email boxes carry their `max-w-[…]` cap and `[overflow-wrap:anywhere]`
+- [x] 1.7 Run the new and changed tests and confirm the non-guard assertions fail for the expected reason
 
 ## 2. Implementation (Frontend)
 
