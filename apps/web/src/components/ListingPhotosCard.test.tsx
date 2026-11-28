@@ -3,10 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, it, expect, vi } from "vitest";
 import { ListingPhotosCard } from "./ListingPhotosCard.js";
+import cardSource from "./ListingPhotosCard.tsx?raw";
 
 // NH-122 identity tests (host-identity, task 1.8). jsdom does not compute Tailwind, so shape is
-// asserted through class tokens. Selector assumptions: photo = img with alt "Photo N" (the alt stays
-// hard-coded, a recorded follow-up); Delete = button named "Delete"; error = the single role="alert".
+// asserted through class tokens. Selector assumptions: photo = img with alt "Photo N" (the word comes
+// from t("listings.photo.label"), NH-146); Delete = button named "Delete"; error = the single role="alert".
 // Tests marked GUARD pass before the restyle and must keep passing.
 
 const PHOTOS = [
@@ -49,6 +50,11 @@ describe("ListingPhotosCard identity", () => {
       expect(img, alt).toHaveClass("aspect-square", "border-2", "border-border", "rounded-none");
       expect(img, alt).not.toHaveClass("rounded-md");
     }
+  });
+
+  it("the alt word is read from the dictionary, with no literal in the component", () => {
+    expect(cardSource).toContain('t("listings.photo.label")');
+    expect(cardSource).not.toContain("Photo ${");
   });
 
   it("Delete stays destructive and is a 44px target that calls deletePhoto", async () => {

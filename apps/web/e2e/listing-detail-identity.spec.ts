@@ -7,8 +7,8 @@ import { mockSession } from "./helpers/auth";
 // asserted, screenshots are attached as artifacts and never compared. Every API call is mocked.
 //
 // Selector assumptions (the page has no test ids beyond the skeleton):
-//  - primary photo = the only <img> whose alt is the listing title; thumbnails are decorative
-//    (alt "" + aria-hidden) and found as img[aria-hidden="true"] next to it;
+//  - primary photo = the only <img> whose alt is the listing title; thumbnails are the images
+//    next to it with alt "Photo N" (N = 1-based place in the sorted gallery);
 //  - type tag = the element whose own text is "Property";
 //  - amenity tags = the <li> items under the "Amenities" h2's parent;
 //  - no-photo placeholder = the only element in <main> with a dashed border (visitor view);
@@ -298,13 +298,13 @@ for (const vp of VIEWPORTS) {
       await expect(primary).toHaveCount(1);
       await expectEdge(primary, "solid");
       await expectNoRadius(primary);
-      const thumbs = primary.locator("..").locator("img[aria-hidden='true']");
-      await expect(thumbs).toHaveCount(2);
-      for (const i of [0, 1]) {
-        await expect(thumbs.nth(i)).toHaveAttribute("alt", "");
-        await expectEdge(thumbs.nth(i), "solid");
-        await expectNoRadius(thumbs.nth(i));
-        expect(await thumbs.nth(i).evaluate((el) => el.closest("a, button") === null)).toBe(true);
+      for (const alt of ["Photo 2", "Photo 3"]) {
+        const thumb = primary.locator("..").getByAltText(alt, { exact: true });
+        await expect(thumb).toHaveCount(1);
+        expect(await thumb.getAttribute("aria-hidden")).toBeNull();
+        await expectEdge(thumb, "solid");
+        await expectNoRadius(thumb);
+        expect(await thumb.evaluate((el) => el.closest("a, button") === null)).toBe(true);
       }
 
       const typeTag = page.getByText("Property", { exact: true });

@@ -66,6 +66,7 @@ const BASELINE: Record<string, string> = {
   "listings.detail.rating": "Rating",
   "listings.detail.reviews": "Reviews",
   "listings.error.not_found": "Listing not found.",
+  "listings.photo.label": "Photo",
   "search.per_night": "per night",
 };
 
