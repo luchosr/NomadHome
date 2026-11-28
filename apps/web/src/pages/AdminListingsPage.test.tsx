@@ -255,12 +255,12 @@ describe("AdminListingsPage identity: layouts", () => {
     mockListListings.mockResolvedValue(MIXED);
   });
 
-  it("the table container is hidden below sm and the card list is hidden from sm up", async () => {
+  it("the table container is hidden below md and the card list is hidden from md up", async () => {
     const { container } = renderPage();
     await loaded(container);
     const wrap = required(tableOf(container).parentElement, "table container");
-    expect(wrap).toHaveClass("hidden", "sm:block");
-    expect(listOf(container)).toHaveClass("sm:hidden");
+    expect(wrap).toHaveClass("hidden", "md:block");
+    expect(listOf(container)).toHaveClass("md:hidden");
   });
 
   it("the head row has a 2px bottom rule and bold headings with the existing labels", async () => {

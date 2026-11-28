@@ -175,8 +175,16 @@ export function HostUpcomingPage() {
               <tbody>
                 {data.map((booking) => (
                   <tr key={booking.id} className="border-b border-border-muted last:border-0">
-                    <td className="py-3 pr-4 text-fg">{booking.listing.title}</td>
-                    <td className="py-3 pr-4 text-fg-muted">{booking.guest.email}</td>
+                    <td className="py-3 pr-4 text-fg">
+                      <div className="max-w-[18rem] [overflow-wrap:anywhere]">
+                        {booking.listing.title}
+                      </div>
+                    </td>
+                    <td className="py-3 pr-4 text-fg-muted">
+                      <div className="max-w-[14rem] [overflow-wrap:anywhere]">
+                        {booking.guest.email}
+                      </div>
+                    </td>
                     <td className="py-3 pr-4 text-fg-muted">{formatDate(booking.checkIn)}</td>
                     <td className="py-3 pr-4 text-fg-muted">{formatDate(booking.checkOut)}</td>
                     <td className="py-3 pr-4">
