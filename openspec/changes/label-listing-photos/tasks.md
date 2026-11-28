@@ -11,11 +11,11 @@
 
 ## 2. Implementation (Frontend)
 
-- [ ] 2.1 `packages/shared/src/strings/en.ts`: add `listings.photo.label: "Photo"`
-- [ ] 2.2 `apps/web/src/pages/ListingDetailPage.tsx`: set each thumbnail alt to `` `${t("listings.photo.label")} ${index + 2}` `` over the sorted thumbnails and remove `aria-hidden`
-- [ ] 2.3 `apps/web/src/components/ListingPhotosCard.tsx`: set the alt to `` `${t("listings.photo.label")} ${index + 1}` ``
+- [x] 2.1 `packages/shared/src/strings/en.ts`: add `listings.photo.label: "Photo"`
+- [x] 2.2 `apps/web/src/pages/ListingDetailPage.tsx`: set each thumbnail alt to `` `${t("listings.photo.label")} ${index + 2}` `` over the sorted thumbnails and remove `aria-hidden`
+- [x] 2.3 `apps/web/src/components/ListingPhotosCard.tsx`: set the alt to `` `${t("listings.photo.label")} ${index + 1}` ``
 
 ## 3. Verification
 
-- [ ] 3.1 Confirm `HostCopy.test.ts` (`host.photos` key set is unchanged) and `host-identity` e2e stay green without edits
-- [ ] 3.2 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate label-listing-photos --strict`
+- [x] 3.1 Confirm `HostCopy.test.ts` (`host.photos` key set is unchanged) and `host-identity` e2e stay green without edits
+- [x] 3.2 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate label-listing-photos --strict`
