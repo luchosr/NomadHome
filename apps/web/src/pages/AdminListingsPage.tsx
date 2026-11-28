@@ -142,7 +142,7 @@ export function AdminListingsPage() {
         </div>
       ) : (
         <>
-          <ul className="m-0 flex list-none flex-col gap-4 p-0 sm:hidden">
+          <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
             {data.data.map((listing: AdminListing) => (
               <li
                 key={listing.id}
@@ -164,7 +164,7 @@ export function AdminListingsPage() {
               </li>
             ))}
           </ul>
-          <div className="hidden overflow-x-auto sm:block">
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b-2 border-border text-left">
