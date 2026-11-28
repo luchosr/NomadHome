@@ -169,8 +169,8 @@ describe("ListingDetailPage", () => {
 
   // ---- Identity (NH-126, listing-detail-identity) -------------------------------------
   // Selector assumptions (jsdom does not compute Tailwind, so shape is asserted by class):
-  //  - primary photo = the only <img> with the listing title as alt; thumbnails are decorative
-  //    (alt "" + aria-hidden) and found as img[aria-hidden="true"];
+  //  - primary photo = the only <img> with the listing title as alt; thumbnails are the images
+  //    named "Photo N" (N = 1-based place in the sorted gallery);
   //  - placeholder (no photo) = the only element carrying `border-dashed`;
   //  - panel of a state = nearest ancestor of its h1 carrying `border-2`;
   //  - tile of a state = first [aria-hidden="true"] inside that panel;
@@ -237,12 +237,11 @@ describe("ListingDetailPage", () => {
   });
 
   it("gallery: thumbnails are flat, edged and not interactive", async () => {
-    const { container } = await renderLoaded({ photos: THREE_PHOTOS });
+    await renderLoaded({ photos: THREE_PHOTOS });
     expect(screen.getAllByAltText("Sunny Lisbon Apartment")).toHaveLength(1);
-    const thumbs = Array.from(container.querySelectorAll("img[aria-hidden='true']"));
-    expect(thumbs).toHaveLength(2);
+    const thumbs = ["Photo 2", "Photo 3"].map((name) => screen.getByRole("img", { name }));
     for (const thumb of thumbs) {
-      expect(thumb).toHaveAttribute("alt", "");
+      expect(thumb).not.toHaveAttribute("aria-hidden");
       expect(thumb).toHaveClass("border-2", "border-border");
       expect(radiusClasses(thumb)).toEqual([]);
       expect(thumb.closest("a, button")).toBeNull();
@@ -251,6 +250,24 @@ describe("ListingDetailPage", () => {
       expect(thumb.parentElement).not.toHaveClass("overflow-x-auto");
     }
     expect(screen.queryByRole("button", { name: /sunny lisbon/i })).not.toBeInTheDocument();
+  });
+
+  it("gallery: thumbnails are numbered by place in the sorted gallery, not stored position", async () => {
+    const [seventh, first, third] = [7, 0, 3].map((position) => ({
+      id: `p${position}`,
+      url: `https://example.com/${position}.jpg`,
+      position,
+    }));
+    await renderLoaded({ photos: [seventh!, first!, third!] });
+    expect(screen.getByAltText("Sunny Lisbon Apartment")).toHaveAttribute("src", first!.url);
+    for (const [name, photo] of [
+      ["Photo 2", third!],
+      ["Photo 3", seventh!],
+    ] as const) {
+      const thumb = screen.getByRole("img", { name });
+      expect(thumb, name).toHaveAttribute("src", photo.url);
+      expect(thumb, name).not.toHaveAttribute("aria-hidden");
+    }
   });
 
   it("gallery: no photos renders a dashed stone placeholder without text", async () => {

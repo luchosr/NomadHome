@@ -183,12 +183,11 @@ export function ListingDetailPage() {
           />
           {thumbnails.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
-              {thumbnails.map((photo) => (
+              {thumbnails.map((photo, index) => (
                 <img
                   key={photo.id}
                   src={photo.url}
-                  alt=""
-                  aria-hidden="true"
+                  alt={`${t("listings.photo.label")} ${index + 2}`}
                   className="h-16 w-24 shrink-0 rounded-none border-2 border-border object-cover sm:h-20 sm:w-32"
                 />
               ))}

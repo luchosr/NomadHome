@@ -127,6 +127,7 @@ export const en = {
       unknown_amenity: "One or more selected amenities don't exist.",
     },
     photo: {
+      label: "Photo",
       invalid_position: "Position must be a non-negative integer.",
       not_found: "Photo not found.",
       position_conflict: "A photo already exists at that position.",
