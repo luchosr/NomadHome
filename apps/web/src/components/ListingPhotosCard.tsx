@@ -41,7 +41,7 @@ export function ListingPhotosCard({
             <div key={photo.id} className="relative">
               <img
                 src={photo.url}
-                alt={`Photo ${index + 1}`}
+                alt={`${t("listings.photo.label")} ${index + 1}`}
                 className="aspect-square w-full rounded-none border-2 border-border object-cover"
               />
               <Button
