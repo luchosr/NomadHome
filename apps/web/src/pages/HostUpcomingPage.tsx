@@ -1,43 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { t } from "@nomadhome/shared";
 import { Skeleton } from "@nomadhome/ui";
-import { bookingsApi, type HostBooking } from "../api/bookings.js";
+import { bookingsApi } from "../api/bookings.js";
 import { PageWrapper } from "../components/PageWrapper.js";
 import { EmptyState } from "../components/EmptyState.js";
 import { formatDate } from "../lib/dates.js";
 import { StatePanel } from "../components/StatePanel.js";
-
-function statusLabel(status: HostBooking["status"]): string {
-  switch (status) {
-    case "PENDING_PAYMENT":
-      return t("booking.dashboard.status_pending");
-    case "CONFIRMED":
-      return t("booking.dashboard.status_confirmed");
-    case "CANCELLED":
-      return t("booking.dashboard.status_cancelled");
-    case "COMPLETED":
-      return t("booking.dashboard.status_completed");
-  }
-}
-
-const TAG_SHAPE: Record<HostBooking["status"], string> = {
-  PENDING_PAYMENT: "border-dashed border-border text-fg",
-  CONFIRMED: "border-solid border-border text-fg",
-  CANCELLED: "border-solid border-border-muted text-fg-muted line-through",
-  COMPLETED: "border-solid border-border text-fg",
-};
-
-/** Status as shape plus text: dashed (tentative), solid, struck through (gone), solid with a marker (done). */
-function StatusTag({ status }: { status: HostBooking["status"] }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-sm border-2 bg-surface-raised px-2 py-1 text-xs font-bold ${TAG_SHAPE[status]}`}
-    >
-      {status === "COMPLETED" && <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-ink" />}
-      {statusLabel(status)}
-    </span>
-  );
-}
+import { BookingStatusTag } from "../components/BookingStatusTag.js";
 
 function formatAmount(cents: number, currency: string): string {
   return new Intl.NumberFormat("en-US", {
@@ -106,7 +75,7 @@ export function HostUpcomingPage() {
                   <p className="m-0 min-w-0 break-words font-bold text-fg">
                     {booking.listing.title}
                   </p>
-                  <StatusTag status={booking.status} />
+                  <BookingStatusTag status={booking.status} />
                 </div>
                 <dl className="m-0 mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                   <div className="col-span-2 min-w-0">
@@ -159,7 +128,7 @@ export function HostUpcomingPage() {
                     <td className="py-3 pr-4 text-fg-muted">{formatDate(booking.checkIn)}</td>
                     <td className="py-3 pr-4 text-fg-muted">{formatDate(booking.checkOut)}</td>
                     <td className="py-3 pr-4">
-                      <StatusTag status={booking.status} />
+                      <BookingStatusTag status={booking.status} />
                     </td>
                     <td className="py-3 tabular-nums text-fg-muted">
                       {formatAmount(booking.totalCents, booking.currency)}
