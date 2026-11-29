@@ -12,17 +12,17 @@
 
 ## 2. Implementation (Frontend)
 
-- [ ] 2.1 Add `apps/web/src/components/StatePanel.tsx` (markup moved verbatim) and use it in `AdminListingsPage`, `AdminUsersPage`, `EditListingPage`, `HostListingsPage` and `HostUpcomingPage`; delete the local functions
-- [ ] 2.2 Add `apps/web/src/components/BookingStatusTag.tsx` (markup, `TAG_SHAPE` and `statusLabel` moved verbatim) and use it in `HostUpcomingPage` and `MyBookingsPage`; delete the local code
-- [ ] 2.3 `apps/web/src/components/ListingCard.tsx`: replace `Badge` with a `span` classed `absolute left-0 top-0 inline-flex items-center rounded-lg border-0 border-b-2 border-r-2 border-solid border-border bg-ember px-3 py-1 text-xs font-bold text-fg`
+- [x] 2.1 Add `apps/web/src/components/StatePanel.tsx` (markup moved verbatim) and use it in `AdminListingsPage`, `AdminUsersPage`, `EditListingPage`, `HostListingsPage` and `HostUpcomingPage`; delete the local functions
+- [x] 2.2 Add `apps/web/src/components/BookingStatusTag.tsx` (markup, `TAG_SHAPE` and `statusLabel` moved verbatim) and use it in `HostUpcomingPage` and `MyBookingsPage`; delete the local code
+- [x] 2.3 `apps/web/src/components/ListingCard.tsx`: replace `Badge` with a `span` classed `absolute left-0 top-0 inline-flex items-center rounded-lg border-0 border-b-2 border-r-2 border-solid border-border bg-ember px-3 py-1 text-xs font-bold text-fg`
 
 ## 3. Docs
 
-- [ ] 3.1 `apps/web/DESIGN.md`: record the shared `StatePanel` and `BookingStatusTag`; state that the listing card type tag is a local span with a 4px radius (correct "square" and "Radius is 0 for ... image-bearing badges") and that no app screen renders `Badge`
-- [ ] 3.2 `apps/web/.impeccable/design.json`: update any statement made false by 3.1
+- [x] 3.1 `apps/web/DESIGN.md`: record the shared `StatePanel` and `BookingStatusTag`; state that the listing card type tag is a local span with a 4px radius (correct "square" and "Radius is 0 for ... image-bearing badges") and that no app screen renders `Badge`
+- [x] 3.2 `apps/web/.impeccable/design.json`: update any statement made false by 3.1
 
 ## 4. Verification
 
-- [ ] 4.1 Confirm `AdminCopy`, `ButtonLinkCopy`, the admin page source assertions, the page tests and the `host-identity`, `admin-identity` and `booking-payment-identity` e2e stay green without edits
-- [ ] 4.2 Confirm `packages/ui` and `packages/shared` are unchanged
-- [ ] 4.3 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate share-status-components --strict`
+- [x] 4.1 Confirm `AdminCopy`, `ButtonLinkCopy`, the admin page source assertions, the page tests and the `host-identity`, `admin-identity` and `booking-payment-identity` e2e stay green without edits
+- [x] 4.2 Confirm `packages/ui` and `packages/shared` are unchanged
+- [x] 4.3 Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e`, `pnpm build` and `openspec validate share-status-components --strict`
