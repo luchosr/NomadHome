@@ -82,4 +82,40 @@ test.describe("Search", () => {
     await expect(page.getByLabel(/min price/i)).toBeVisible();
     await expect(page.getByLabel(/min guests/i)).toBeVisible();
   });
+
+  // GUARD (NH-146, share-status-components): captured before ListingCard drops the Badge primitive.
+  test("result card type tag keeps its computed look", async ({ page }) => {
+    await page.route(`${API}/search*`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify(ONE_RESULT),
+      }),
+    );
+    await page.goto("/search");
+    await page.getByRole("button", { name: /^search$/i }).click();
+
+    const tag = page
+      .getByRole("link", { name: /Lisbon Studio/ })
+      .getByText("Property", { exact: true });
+    await expect(tag).toHaveCSS("border-top-left-radius", "4px");
+    await expect(tag).toHaveCSS("border-top-right-radius", "4px");
+    await expect(tag).toHaveCSS("border-bottom-right-radius", "4px");
+    await expect(tag).toHaveCSS("border-bottom-left-radius", "4px");
+    await expect(tag).toHaveCSS("border-top-width", "0px");
+    await expect(tag).toHaveCSS("border-left-width", "0px");
+    for (const side of ["bottom", "right"]) {
+      await expect(tag).toHaveCSS(`border-${side}-width`, "2px");
+      await expect(tag).toHaveCSS(`border-${side}-style`, "solid");
+      await expect(tag).toHaveCSS(`border-${side}-color`, "rgb(30, 30, 30)");
+    }
+    await expect(tag).toHaveCSS("background-color", "rgb(230, 95, 53)");
+    await expect(tag).toHaveCSS("color", "rgb(30, 30, 30)");
+    await expect(tag).toHaveCSS("padding", "4px 12px");
+    await expect(tag).toHaveCSS("font-size", "12px");
+    await expect(tag).toHaveCSS("font-weight", "700");
+    await expect(tag).toHaveCSS("position", "absolute");
+    await expect(tag).toHaveCSS("top", "0px");
+    await expect(tag).toHaveCSS("left", "0px");
+  });
 });

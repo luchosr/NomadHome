@@ -9,6 +9,7 @@ import cancelModalSource from "../components/CancelBookingModal.tsx?raw";
 import reviewModalSource from "../components/ReviewModal.tsx?raw";
 import modalSource from "../components/Modal.tsx?raw";
 import emptyStateSource from "../components/EmptyState.tsx?raw";
+import statusTagSource from "../components/BookingStatusTag.tsx?raw";
 
 // NH-124 task 1.12 (booking-payment-identity D11): the restyle changes no copy. The literals below
 // are the baseline values captured before the change, extended in NH-146 with the four new
@@ -90,6 +91,7 @@ const SOURCES = [
   reviewModalSource,
   modalSource,
   emptyStateSource,
+  statusTagSource,
 ];
 
 afterEach(() => {

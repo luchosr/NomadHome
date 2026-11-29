@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, it, expect } from "vitest";
 import { t } from "@nomadhome/shared";
 import { ListingCard } from "./ListingCard.js";
+import listingCardSource from "./ListingCard.tsx?raw";
 import type { SearchResultItem } from "@nomadhome/shared";
 
 const mockListing: SearchResultItem = {
@@ -63,6 +64,26 @@ describe("ListingCard", () => {
   it("shows WORKSPACE type label for workspace listings", () => {
     renderCard({ ...mockListing, type: "WORKSPACE" });
     expect(screen.getByText(/workspace/i)).toBeInTheDocument();
+  });
+
+  // NH-146 (share-status-components): the type tag is a local span with the same computed look.
+  describe("type tag", () => {
+    it("is a span carrying the tag classes with the 4px radius", () => {
+      renderCard();
+      const tag = screen.getByText(t("host.listings.type_property"));
+      expect(tag.tagName).toBe("SPAN");
+      expect(tag).toHaveClass(
+        ..."absolute left-0 top-0 inline-flex items-center rounded-lg".split(" "),
+        ..."border-0 border-b-2 border-r-2 border-solid border-border".split(" "),
+        ..."bg-ember px-3 py-1 text-xs font-bold text-fg".split(" "),
+      );
+      expect(tag).not.toHaveClass("rounded-none");
+      expect(tag).not.toHaveClass("rounded-pill");
+    });
+
+    it("does not import Badge", () => {
+      expect(listingCardSource).not.toMatch(/import\s*\{[^}]*\bBadge\b[^}]*\}/);
+    });
   });
 
   // Spec: "Listing cards are comparable" (photo, type, nightly USD price, 2-3 amenities, same positions).

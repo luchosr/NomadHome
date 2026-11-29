@@ -2,13 +2,13 @@
 
 ## 1. Guards and red tests (QA)
 
-- [ ] 1.1 `apps/web/e2e/search.spec.ts`: add a guard on the result card type tag computed style (4px radius on all corners; 0 top and left border, 2px solid ink bottom and right border; ember fill, ink text; 4px 12px padding; 12px bold; absolute at top 0, left 0). It MUST pass before any source change
-- [ ] 1.2 New `apps/web/src/components/StatePanel.test.tsx`: `role="alert"`, one `h1` holding the children, `aria-hidden` filled tile, danger edge and tint classes (red: component does not exist)
-- [ ] 1.3 New `apps/web/src/components/BookingStatusTag.test.tsx`: label and shape classes for the four statuses, marker only on completed, no pill (red: component does not exist)
-- [ ] 1.4 Same two files: assert through `?raw` imports that the five pages import `StatePanel` and define no local one, and that `HostUpcomingPage` and `MyBookingsPage` import `BookingStatusTag` and define no `StatusTag`, `TAG_SHAPE` or `statusLabel` (red)
-- [ ] 1.5 `apps/web/src/components/ListingCard.test.tsx`: assert the type tag classes (`rounded-lg`, no `rounded-none` or `rounded-pill`) and, through `?raw`, no `Badge` import (red)
-- [ ] 1.6 `apps/web/src/pages/HostCopy.test.ts` and `BookingCopy.test.ts`: add `../components/BookingStatusTag.tsx?raw` to `SOURCES` so the moved `booking.dashboard.status_*` calls stay scanned; baselines do not change
-- [ ] 1.7 Run the changed tests: guards pass, new assertions fail for the expected reason
+- [x] 1.1 `apps/web/e2e/search.spec.ts`: add a guard on the result card type tag computed style (4px radius on all corners; 0 top and left border, 2px solid ink bottom and right border; ember fill, ink text; 4px 12px padding; 12px bold; absolute at top 0, left 0). It MUST pass before any source change
+- [x] 1.2 New `apps/web/src/components/StatePanel.test.tsx`: `role="alert"`, one `h1` holding the children, `aria-hidden` filled tile, danger edge and tint classes (red: component does not exist)
+- [x] 1.3 New `apps/web/src/components/BookingStatusTag.test.tsx`: label and shape classes for the four statuses, marker only on completed, no pill (red: component does not exist)
+- [x] 1.4 Same two files: assert through `?raw` imports that the five pages import `StatePanel` and define no local one, and that `HostUpcomingPage` and `MyBookingsPage` import `BookingStatusTag` and define no `StatusTag`, `TAG_SHAPE` or `statusLabel` (red)
+- [x] 1.5 `apps/web/src/components/ListingCard.test.tsx`: assert the type tag classes (`rounded-lg`, no `rounded-none` or `rounded-pill`) and, through `?raw`, no `Badge` import (red)
+- [x] 1.6 `apps/web/src/pages/HostCopy.test.ts` and `BookingCopy.test.ts`: add `../components/BookingStatusTag.tsx?raw` to `SOURCES` so the moved `booking.dashboard.status_*` calls stay scanned; baselines do not change
+- [x] 1.7 Run the changed tests: guards pass, new assertions fail for the expected reason
 
 ## 2. Implementation (Frontend)
 
