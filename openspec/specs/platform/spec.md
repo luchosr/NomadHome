@@ -1156,8 +1156,8 @@ animation, and colour transitions MUST be neutralised under
 ### Requirement: Booking and payment restyle changes no behavior
 
 The restyle of the booking and payment screens SHALL NOT change routes, API
-calls, query keys, retry behaviour, request payloads, the checkout redirect,
-the payment sync and polling interval and timeout, the cancellable rule, the
+calls, query keys, retry behaviour, request payloads, the checkout redirect, the
+payment sync and polling interval and timeout, the cancellable rule, the
 existing `t()` keys, the text of any existing string or the API client. The
 success page status rendering after the timeout and when `bookingId` is missing
 is governed by the requirement "Booking success page is a sign panel", and
@@ -1165,8 +1165,10 @@ Complete payment error feedback by the `booking` capability. New keys MAY be
 added to `booking.ui`; no existing key or value MUST change. No data, schema or
 backend file MUST change. The modal accessibility gaps (focus trap, initial
 focus and restore, ESC, backdrop close, scroll lock) are closed by the
-requirement "Modal is a keyboard-operable modal dialog" and MUST NOT be
-recorded as open follow-ups.
+requirement "Modal is a keyboard-operable modal dialog" and MUST NOT be recorded
+as open follow-ups. The `Badge` pill follow-up is closed by the requirement
+"Listing card type tag keeps its look without the Badge primitive" and MUST NOT
+be recorded as open.
 
 #### Scenario: Payment and booking behavior is unchanged
 
@@ -1192,8 +1194,8 @@ recorded as open follow-ups.
 
 - **GIVEN** the change design and the pull request description
 - **WHEN** they are read
-- **THEN** they list the copy defects and the `Badge` pill follow-ups
-- **AND** the nested link and button issue is closed by the single-anchor requirement and the modal accessibility gaps are closed by the modal dialog requirement, and neither is listed as open
+- **THEN** they list the copy defect follow-ups
+- **AND** the nested link and button issue is closed by the single-anchor requirement and the modal accessibility gaps are closed by the modal dialog requirement, and neither those two nor the `Badge` pill is listed as open
 
 ### Requirement: Host listings page uses the Gantry Signage identity
 
@@ -1283,10 +1285,10 @@ shape-coded status tag, the check-in and check-out dates, the guest email
 be visible at 360px without any horizontal scrolling, and the document MUST NOT
 scroll horizontally in either layout. Only one layout MUST be exposed at a time:
 the table container uses `hidden sm:block` and the card list `sm:hidden`, so the
-inactive layout is `display: none` and out of the accessibility tree and its text
-is never announced twice. Date and amount formatting MUST NOT change. The booking
-status MUST render in the one local status tag, used by both layouts, that
-carries the status by shape and text with the unchanged
+inactive layout is `display: none` and out of the accessibility tree and its
+text is never announced twice. Date and amount formatting MUST NOT change. The
+booking status MUST render in the shared `BookingStatusTag`, used by both
+layouts, that carries the status by shape and text with the unchanged
 `booking.dashboard.status_*` strings: pending dashed ink edge, confirmed solid
 ink edge, cancelled solid muted edge with struck-through text, completed solid
 ink edge with a filled marker. The tag MUST NOT be a pill. With no bookings the
@@ -1575,14 +1577,15 @@ animation, and colour transitions MUST be neutralised under
 ### Requirement: Host restyle changes no behavior
 
 The restyle of the host screens SHALL NOT change routes, API calls, query keys,
-mutations, handlers, request payloads, validation, publish rules, uploads, status
-logic, the set of `t()` keys, the text of any existing string, the API client or
-`Modal`. No data, schema or backend file MUST change. The follow-ups (shared
-state panel, shared booking status tag, `Badge` pill and listing photo treatment)
-MUST be recorded; the `Link > Button` in `EmptyState` and the secondary button
+mutations, handlers, request payloads, validation, publish rules, uploads,
+status logic, the set of `t()` keys, the text of any existing string, the API
+client or `Modal`. No data, schema or backend file MUST change. The listing
+photo treatment follow-up MUST be recorded. The shared state panel, shared
+booking status tag and `Badge` pill follow-ups are closed by their own
+requirements; the `Link > Button` in `EmptyState` and the secondary button
 override are closed by the single-anchor and `buttonVariants` requirements, and
-the hard-coded photo alt is closed by the numbered photo alt requirement. None of
-the three MUST be recorded as open.
+the hard-coded photo alt is closed by the numbered photo alt requirement. None
+of these closed items MUST be recorded as open.
 
 #### Scenario: Host flows are unchanged
 
@@ -1606,8 +1609,8 @@ the three MUST be recorded as open.
 
 - **GIVEN** the change design and the pull request description
 - **WHEN** they are read
-- **THEN** they list the shared state panel, the shared booking status tag, the `Badge` pill and listing photos (#121)
-- **AND** the nested link and button issue, the secondary override (#138) and the hard-coded photo alt are not listed as open
+- **THEN** they list listing photos (#121)
+- **AND** the nested link and button issue, the secondary override (#138), the hard-coded photo alt, the shared state panel, the shared booking status tag and the `Badge` pill are not listed as open
 
 ### Requirement: Admin users page uses the Gantry Signage identity
 
@@ -1819,15 +1822,18 @@ The restyle of the admin screens SHALL NOT change routes, the `RoleGuard`
 accessible names, the existing `t()` keys, the text of any existing string, the
 API client or `Badge`. The Disable and Re-enable handlers and `disabled`
 conditions are extended by the `admin` capability requirement "Admin users and
-listings pages show pending and error feedback on moderation actions" (per-row pending state, marked with `aria-disabled` so the button keeps focus, and
-visible failure feedback); Together with the key-repeat guard of the `admin` requirement "Admin moderation
-actions ignore key repeat", these are the only handler and disabled-state changes. No data, schema or backend file MUST change. The moderation
-behavior of the `admin` capability is consumed unchanged. The follow-ups (shared
-state panel and status tag, the `Badge` pill, per-row accessible names) MUST be
-recorded; the secondary button override is closed by the `buttonVariants`
-requirements and MUST NOT be recorded as open, and the missing mutation error
-handling is closed by the `admin` requirement above and MUST NOT be recorded as
-open.
+listings pages show pending and error feedback on moderation actions" (per-row
+pending state, marked with `aria-disabled` so the button keeps focus, and
+visible failure feedback); Together with the key-repeat guard of the `admin`
+requirement "Admin moderation actions ignore key repeat", these are the only
+handler and disabled-state changes. No data, schema or backend file MUST change.
+The moderation behavior of the `admin` capability is consumed unchanged. The
+per-row accessible names follow-up MUST be recorded. The shared state panel,
+shared booking status tag and `Badge` pill follow-ups are closed by their own
+requirements and MUST NOT be recorded as open; the secondary button override is
+closed by the `buttonVariants` requirements and MUST NOT be recorded as open,
+and the missing mutation error handling is closed by the `admin` requirement
+above and MUST NOT be recorded as open.
 
 #### Scenario: Admin flows are unchanged
 
@@ -1851,8 +1857,8 @@ open.
 
 - **GIVEN** the change design and the pull request description
 - **WHEN** they are read
-- **THEN** they list the shared state panel and status tag, the `Badge` pill and the per-row accessible names
-- **AND** `FLAT_SECONDARY` and the missing mutation error handling are not listed as open
+- **THEN** they list the per-row accessible names
+- **AND** `FLAT_SECONDARY`, the missing mutation error handling, the shared state panel and status tag and the `Badge` pill are not listed as open
 
 ### Requirement: Link-style buttons render as a single anchor
 
@@ -2273,3 +2279,64 @@ its `Photo N` alt text, numbered from 1 in display order. On both screens the wo
 - **WHEN** the photos card is rendered
 - **THEN** the photos have alt "Photo 1" and "Photo 2"
 - **AND** the word is read from `listings.photo.label`, with no literal in the component
+
+### Requirement: Work screen errors use one shared state panel
+
+The system SHALL render the error and not-found panel of the admin users, admin
+listings, edit listing, host listings and host bookings pages through one shared
+`StatePanel` component in `apps/web/src/components/`, and those pages MUST NOT
+define a local one. The panel markup, classes, roles and text MUST be the same
+as before. The different panel variants of the booking form, listing detail and
+email verification pages are not covered.
+
+#### Scenario: Shared panel renders as before
+
+- **GIVEN** a failed request on each of the five pages
+- **WHEN** the page settles
+- **THEN** exactly one `role="alert"` panel shows, with a 2px solid danger edge, the danger tint, an `aria-hidden` filled tile and one `h1` with the existing generic error text
+
+#### Scenario: No local copy remains
+
+- **GIVEN** the sources of the five pages
+- **WHEN** they are read
+- **THEN** each imports the shared `StatePanel` and none defines a function of that name
+
+### Requirement: Booking status uses one shared tag component
+
+The system SHALL render the booking status of the my-bookings and host bookings
+pages through one shared `BookingStatusTag` component in
+`apps/web/src/components/`, and those pages MUST NOT define a local status tag,
+shape map or status label helper. Its markup, classes, shapes and
+`booking.dashboard.status_*` labels MUST be the same as before.
+
+#### Scenario: Shared tag keeps shape and text
+
+- **GIVEN** one booking in each status
+- **WHEN** the tag is rendered
+- **THEN** pending has a dashed edge, confirmed a solid ink edge, cancelled a solid muted edge with `line-through` text and completed a solid ink edge with an `aria-hidden` marker, each with its existing label
+
+#### Scenario: Both pages use the shared tag
+
+- **GIVEN** the sources of the my-bookings and host bookings pages
+- **WHEN** they are read
+- **THEN** each imports `BookingStatusTag` and neither defines `StatusTag`, `TAG_SHAPE` or `statusLabel`
+
+### Requirement: Listing card type tag keeps its look without the Badge primitive
+
+The search result card SHALL render its listing type tag as a local `span`. It
+MUST NOT import `Badge`. The computed look MUST be the same as before: pinned to
+the top-left corner of the photo, a 4px radius on all corners, a 2px solid ink
+edge on the bottom and right only, ember fill, bold 12px ink text and 4px by
+12px padding. `Badge` MUST stay exported by `packages/ui`.
+
+#### Scenario: Computed style is unchanged
+
+- **GIVEN** a search result card
+- **WHEN** the computed style of the type tag is read
+- **THEN** it has a 4px radius, no top or left border, a 2px solid ink bottom and right border, an ember background and ink text
+
+#### Scenario: Card no longer uses Badge
+
+- **GIVEN** the `ListingCard` source and the `packages/ui` entry point
+- **WHEN** they are read
+- **THEN** `ListingCard` does not import `Badge` and the entry point still exports it
