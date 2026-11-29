@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { t } from "@nomadhome/shared";
 import { Button, Skeleton } from "@nomadhome/ui";
-import { bookingsApi, type BookingWithListing } from "../api/bookings.js";
+import { bookingsApi } from "../api/bookings.js";
 import { CancelBookingModal } from "../components/CancelBookingModal.js";
 import { ReviewModal } from "../components/ReviewModal.js";
 import { PageWrapper } from "../components/PageWrapper.js";
@@ -11,44 +11,13 @@ import { EmptyState } from "../components/EmptyState.js";
 import { ServerErrorAlert } from "../components/ServerErrorAlert.js";
 import { getDisplayMessage } from "../api/client.js";
 import { formatDate } from "../lib/dates.js";
-
-function statusLabel(status: BookingWithListing["status"]): string {
-  switch (status) {
-    case "PENDING_PAYMENT":
-      return t("booking.dashboard.status_pending");
-    case "CONFIRMED":
-      return t("booking.dashboard.status_confirmed");
-    case "CANCELLED":
-      return t("booking.dashboard.status_cancelled");
-    case "COMPLETED":
-      return t("booking.dashboard.status_completed");
-  }
-}
+import { BookingStatusTag } from "../components/BookingStatusTag.js";
 
 function computeNights(checkIn: string, checkOut: string): number {
   const msPerDay = 1000 * 60 * 60 * 24;
   return Math.max(
     0,
     Math.round((new Date(checkOut).getTime() - new Date(checkIn).getTime()) / msPerDay),
-  );
-}
-
-const TAG_SHAPE: Record<BookingWithListing["status"], string> = {
-  PENDING_PAYMENT: "border-dashed border-border text-fg",
-  CONFIRMED: "border-solid border-border text-fg",
-  CANCELLED: "border-solid border-border-muted text-fg-muted line-through",
-  COMPLETED: "border-solid border-border text-fg",
-};
-
-/** Status as shape plus text: dashed (tentative), solid, struck through (gone), solid with a marker (done). */
-function StatusTag({ status }: { status: BookingWithListing["status"] }) {
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-sm border-2 bg-surface-raised px-2 py-1 text-xs font-bold ${TAG_SHAPE[status]}`}
-    >
-      {status === "COMPLETED" && <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-ink" />}
-      {statusLabel(status)}
-    </span>
   );
 }
 
@@ -187,7 +156,7 @@ export function MyBookingsPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <StatusTag status={booking.status} />
+                    <BookingStatusTag status={booking.status} />
                     {booking.status === "PENDING_PAYMENT" && (
                       <Button
                         onClick={() => void handleCompletePayment(booking.id)}

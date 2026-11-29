@@ -6,6 +6,7 @@ import { adminApi, type AdminUser } from "../api/admin.js";
 import { PageWrapper } from "../components/PageWrapper.js";
 import { ServerErrorAlert } from "../components/ServerErrorAlert.js";
 import { getDisplayMessage } from "../api/client.js";
+import { StatePanel } from "../components/StatePanel.js";
 
 /** Account state as shape plus text: solid with a marker (active), struck through (disabled). */
 function AccountStatusTag({ disabledAt }: { disabledAt: string | null }) {
@@ -21,36 +22,6 @@ function AccountStatusTag({ disabledAt }: { disabledAt: string | null }) {
       {active && <span aria-hidden="true" className="h-2 w-2 shrink-0 bg-ink" />}
       {active ? t("admin.users.active") : t("admin.users.disabled")}
     </span>
-  );
-}
-
-function StatePanel({ children }: { children: string }) {
-  return (
-    <div
-      role="alert"
-      className="mx-auto flex min-w-0 max-w-[36rem] items-start gap-4 rounded-card border-2 border-solid border-danger bg-danger-bg p-6"
-    >
-      <span
-        aria-hidden="true"
-        className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-danger bg-danger text-fg-inverse"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-8 w-8"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          strokeLinecap="square"
-          strokeLinejoin="miter"
-          focusable={false}
-        >
-          <path d="M12 5v9M12 18v1" />
-        </svg>
-      </span>
-      <h1 className="m-0 min-w-0 break-words text-2xl font-bold leading-tight text-danger">
-        {children}
-      </h1>
-    </div>
   );
 }
 

@@ -13,6 +13,8 @@ export default defineConfig({
     // req/min/IP default in `beforeAll` so they still test actual throttling.
     env: {
       AUTH_RATE_LIMIT_MAX: "1000",
+      // Fake test-only fallback: TokenService rejects secrets shorter than 32 characters.
+      JWT_SECRET: process.env.JWT_SECRET ?? "fake-test-only-jwt-secret-not-for-production",
     },
     coverage: {
       provider: "v8",

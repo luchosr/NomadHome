@@ -11,6 +11,7 @@ import detailsFormSource from "../components/ListingDetailsForm.tsx?raw";
 import photosSource from "../components/ListingPhotosCard.tsx?raw";
 import availabilitySource from "../components/ListingAvailabilityCard.tsx?raw";
 import amenitySource from "../components/AmenityCheckboxGrid.tsx?raw";
+import statusTagSource from "../components/BookingStatusTag.tsx?raw";
 import { AMENITIES } from "../lib/listingData.js";
 
 // NH-122 task 1.10 (host-identity D8): the restyle changes no copy. The literals below are the
@@ -133,6 +134,7 @@ const SOURCES = [
   photosSource,
   availabilitySource,
   amenitySource,
+  statusTagSource,
 ];
 
 afterEach(() => {

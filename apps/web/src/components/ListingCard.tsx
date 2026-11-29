@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { t } from "@nomadhome/shared";
 import type { SearchResultItem } from "@nomadhome/shared";
-import { Badge, Pictogram } from "@nomadhome/ui";
+import { Pictogram } from "@nomadhome/ui";
 import { formatRate } from "../lib/money.js";
 import { AMENITY_OPTIONS } from "../lib/searchData.js";
 
@@ -45,12 +45,9 @@ export function ListingCard({ listing }: { listing: SearchResultItem }) {
               <Pictogram name={isProperty ? "bed" : "desk"} className="size-16" />
             </div>
           )}
-          <Badge
-            tone="accent"
-            className="absolute left-0 top-0 rounded-none border-0 border-b-2 border-r-2"
-          >
+          <span className="absolute left-0 top-0 inline-flex items-center rounded-lg border-0 border-b-2 border-r-2 border-solid border-border bg-ember px-3 py-1 text-xs font-bold text-fg">
             {isProperty ? t("host.listings.type_property") : t("host.listings.type_workspace")}
-          </Badge>
+          </span>
         </div>
       </div>
 
