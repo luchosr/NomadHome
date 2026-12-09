@@ -6,6 +6,7 @@ import adminUsersSource from "../pages/AdminUsersPage.tsx?raw";
 import editListingSource from "../pages/EditListingPage.tsx?raw";
 import hostListingsSource from "../pages/HostListingsPage.tsx?raw";
 import hostUpcomingSource from "../pages/HostUpcomingPage.tsx?raw";
+import myBookingsSource from "../pages/MyBookingsPage.tsx?raw";
 
 // NH-146 (share-status-components): one shared error and not-found panel for the work screens.
 
@@ -47,6 +48,7 @@ describe("StatePanel adoption", () => {
     ["EditListingPage", editListingSource],
     ["HostListingsPage", hostListingsSource],
     ["HostUpcomingPage", hostUpcomingSource],
+    ["MyBookingsPage", myBookingsSource],
   ])("%s imports the shared StatePanel and defines no local one", (_name, source) => {
     expect(source).toMatch(
       /import\s*\{[^}]*\bStatePanel\b[^}]*\}\s*from\s*"\.\.\/components\/StatePanel(\.js)?"/,
