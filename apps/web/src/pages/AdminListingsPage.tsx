@@ -35,7 +35,7 @@ export function AdminListingsPage() {
     setActionError(null);
     try {
       await action(id);
-      void queryClient.invalidateQueries({ queryKey: ["admin", "listings"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin", "listings"] });
     } catch (err) {
       setActionError(getDisplayMessage(err));
     } finally {

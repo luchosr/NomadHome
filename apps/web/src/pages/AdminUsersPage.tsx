@@ -47,7 +47,7 @@ export function AdminUsersPage() {
     setActionError(null);
     try {
       await action(id);
-      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
     } catch (err) {
       setActionError(getDisplayMessage(err));
     } finally {
