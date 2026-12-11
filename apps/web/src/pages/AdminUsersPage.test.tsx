@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -544,7 +544,9 @@ describe("AdminUsersPage: pending and error feedback (NH-146)", () => {
     await userEvent.click(disable);
     await waitFor(() => expect(mockListUsers).toHaveBeenCalledTimes(2));
     expect(screen.queryByRole("alert")).toBeNull();
-    expectNotPending(within(tableOf(container)).getByRole("button", { name: "Disable" }));
+    await waitFor(() =>
+      expectNotPending(within(tableOf(container)).getByRole("button", { name: "Disable" })),
+    );
   });
 });
 
@@ -669,4 +671,93 @@ describe("AdminUsersPage: moderation actions ignore key repeat (NH-146)", () => 
       expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
     },
   );
+});
+
+// NH-163 (admin-table-refetch-states): the pending window covers the refetch, and a failed
+// refetch keeps the loaded list.
+
+const REFETCH_ERROR = "Something went wrong. Please try again.";
+
+function refetch(qc: QueryClient) {
+  return act(() => qc.refetchQueries({ queryKey: ["admin", "users"] }));
+}
+
+describe("AdminUsersPage: refetch states (NH-163)", () => {
+  beforeEach(() => {
+    mockListUsers.mockReset();
+    mockDisableUser.mockReset();
+    mockEnableUser.mockReset();
+    mockListUsers.mockResolvedValue(mockUsers);
+  });
+
+  it.each(CASES)(
+    "$layout $action: stays pending until the list is refetched",
+    async ({ layout, opposite, key, id, mock }) => {
+      mock.mockResolvedValue({});
+      const { container } = renderPage();
+      await loaded(container);
+      const button = actionButton(container, layout, key);
+      let resolveList: (value: unknown) => void = () => {};
+      mockListUsers.mockReturnValue(new Promise((res) => (resolveList = res)));
+      button.focus();
+      await userEvent.keyboard("{Enter}");
+      await waitFor(() => expect(mockListUsers).toHaveBeenCalledTimes(2));
+      await act(async () => {});
+
+      expectPending(button);
+      await userEvent.click(button);
+      await userEvent.keyboard("{Enter}");
+      await userEvent.keyboard(" ");
+      expect(mock).toHaveBeenCalledTimes(1);
+
+      resolveList(flipped(id));
+      await waitFor(() => expect(button).toHaveTextContent(opposite));
+      await waitFor(() => expectNotPending(button));
+    },
+  );
+
+  it.each(CASES)(
+    "$layout $action: a failed refetch keeps the list, focus and an alert until one succeeds",
+    async ({ layout, action, opposite, key, id, mock }) => {
+      mock.mockResolvedValue({});
+      const qc = makeQC();
+      const { container } = renderPage(qc);
+      await loaded(container);
+      const button = actionButton(container, layout, key);
+      mockListUsers.mockRejectedValue(new Error("boom"));
+      button.focus();
+      await userEvent.keyboard("{Enter}");
+
+      const alert = await screen.findByRole("alert");
+      expect(screen.getAllByRole("alert")).toHaveLength(1);
+      expect(alert).toHaveTextContent(REFETCH_ERROR);
+      expect(within(alert).queryByRole("heading", { level: 1 })).toBeNull();
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Users");
+      expect(actionButton(container, layout, key)).toBe(button);
+      expect(button).toHaveTextContent(action);
+      expect(document.activeElement).toBe(button);
+      await waitFor(() => expectNotPending(button));
+
+      mockListUsers.mockResolvedValue(flipped(id));
+      await refetch(qc);
+
+      await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+      expect(button).toHaveTextContent(opposite);
+    },
+  );
+
+  it("an action error replaces the failed refetch alert", async () => {
+    mockDisableUser.mockRejectedValue(new ApiError(500, { message: "Could not moderate." }));
+    const qc = makeQC();
+    const { container } = renderPage(qc);
+    await loaded(container);
+    mockListUsers.mockRejectedValue(new Error("boom"));
+    await refetch(qc);
+    expect(await screen.findByRole("alert")).toHaveTextContent(REFETCH_ERROR);
+
+    await userEvent.click(actionButton(container, "table", CASES[0]!.key));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Could not moderate."));
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+  });
 });
