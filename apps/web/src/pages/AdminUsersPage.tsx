@@ -47,7 +47,7 @@ export function AdminUsersPage() {
     setActionError(null);
     try {
       await action(id);
-      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
+      await queryClient.invalidateQueries({ queryKey: ["admin", "users"] });
     } catch (err) {
       setActionError(getDisplayMessage(err));
     } finally {
@@ -101,7 +101,7 @@ export function AdminUsersPage() {
     );
   }
 
-  if (error || !data) {
+  if (!data) {
     return (
       <PageWrapper>
         <StatePanel>{t("error.generic.unexpected")}</StatePanel>
@@ -115,7 +115,10 @@ export function AdminUsersPage() {
         {t("admin.users.title")}
       </h1>
 
-      <ServerErrorAlert error={actionError} className="mb-4" />
+      <ServerErrorAlert
+        error={actionError ?? (error ? t("error.generic.unexpected") : null)}
+        className="mb-4"
+      />
 
       {data.data.length === 0 ? (
         <div className="rounded-card border-2 border-dashed border-border bg-surface-raised px-6 py-12">

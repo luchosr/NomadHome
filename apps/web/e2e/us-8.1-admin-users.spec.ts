@@ -422,3 +422,69 @@ test.describe("US-8.1 — pending moderation button styles (NH-146)", () => {
     });
   }
 });
+
+const LIST_URL = `${API}/admin/users*`;
+
+test.describe("US-8.1 — moderation waits for the list refetch (NH-163)", () => {
+  for (const { layout, width, height } of LAYOUTS) {
+    test.describe(`${layout} at ${width}x${height}`, () => {
+      test.use({ viewport: { width, height } });
+
+      for (const { action, opposite, endpoint, startsDisabled } of MODERATION_CASES) {
+        test(`${action} stays pending until the list is refetched`, async ({ page }) => {
+          const api = await mockModeration(page, startsDisabled);
+          const { button, handle } = await focusAction(page, action);
+          let releaseList: () => void = () => {};
+          const listHeld = new Promise<void>((resolve) => {
+            releaseList = resolve;
+          });
+          // Registered last, so it runs first; fallback() hands over to the list mock.
+          await page.route(LIST_URL, async (route) => {
+            await listHeld;
+            await route.fallback();
+          });
+
+          await page.keyboard.press("Enter");
+          const refetch = page.waitForRequest(LIST_URL);
+          api.release(200);
+          await refetch;
+          await expectPending(button);
+          await page.keyboard.press("Enter");
+          await page.keyboard.press("Space");
+          await expectPending(button);
+          expect(api.patches).toEqual([patchPath(endpoint)]);
+
+          releaseList();
+          const next = actionButton(page, opposite);
+          await expect(next).toBeFocused();
+          await expect(next).not.toHaveAttribute("aria-disabled", "true");
+          await expectNeverBlurred(handle);
+          expect(api.patches).toEqual([patchPath(endpoint)]);
+        });
+
+        test(`${action} keeps the list and shows an alert when the refetch fails`, async ({
+          page,
+        }) => {
+          const api = await mockModeration(page, startsDisabled, { hold: false });
+          const { button, handle } = await focusAction(page, action);
+          await page.route(LIST_URL, (route) =>
+            route.fulfill({ status: 500, contentType: "application/json", body: "{}" }),
+          );
+
+          await page.keyboard.press("Enter");
+
+          // The app retries a failed query three times with backoff before reporting it.
+          await expect(page.getByRole("alert")).toContainText(
+            "Something went wrong. Please try again.",
+            { timeout: 15_000 },
+          );
+          await expect(page.getByRole("table")).toHaveCount(layout === "table" ? 1 : 0);
+          await expect(button).not.toHaveAttribute("aria-disabled", "true");
+          await expect(button).toBeFocused();
+          await expectNeverBlurred(handle);
+          expect(api.patches).toEqual([patchPath(endpoint)]);
+        });
+      }
+    });
+  }
+});
