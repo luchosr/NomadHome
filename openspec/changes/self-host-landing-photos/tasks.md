@@ -2,10 +2,10 @@
 
 ## 1. Red tests (QA)
 
-- [ ] 1.1 `apps/web/src/pages/home/LandingPhotos.test.tsx`: add a source guard using `import.meta.glob("/src/**/*.{ts,tsx}", { query: "?raw", eager: true })` that fails if any non-test file contains `images.unsplash.com` or `picsum.photos`
-- [ ] 1.2 Same file: render `CoLivingSection` and `WorkspaceSection` (or `HomePage` with the existing test setup) and assert each photo's `src` is not an absolute URL, `width` and `height` are numeric, `loading="lazy"`, and the alt equals the dictionary string
-- [ ] 1.3 Same file: assert `apps/web/src/assets/landing/coliving.webp` and `workspace.webp` exist and are at most 250 KB each (use `node:fs` with a path relative to the test file)
-- [ ] 1.4 Run the file and confirm the new tests fail for the expected reasons (remote URLs found, missing files)
+- [x] 1.1 `apps/web/src/pages/home/LandingPhotos.test.tsx`: add a source guard using `import.meta.glob("/src/**/*.{ts,tsx}", { query: "?raw", eager: true })` that fails if any non-test file contains `images.unsplash.com` or `picsum.photos`
+- [x] 1.2 Same file: render `CoLivingSection` and `WorkspaceSection` (or `HomePage` with the existing test setup) and assert each photo's `src` is not an absolute URL, `width` and `height` are numeric, `loading="lazy"`, and the alt equals the dictionary string
+- [x] 1.3 Same file: assert `apps/web/src/assets/landing/coliving.webp` and `workspace.webp` exist and are at most 250 KB each (use `node:fs` with a path relative to the test file)
+- [x] 1.4 Run the file and confirm the new tests fail for the expected reasons (remote URLs found, missing files)
 
 ## 2. Assets (Frontend)
 
