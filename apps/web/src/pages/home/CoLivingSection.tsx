@@ -3,6 +3,7 @@ import { Pictogram } from "@nomadhome/ui";
 import { WRAP, COLIVING_FEATURES } from "./constants.js";
 import { SectionHeading } from "./SectionHeading.js";
 import { FeatureList } from "./FeatureList.js";
+import colivingPhoto from "../../assets/landing/coliving.webp";
 
 /**
  * Full-bleed sage field: heading and body on the field, a sign panel pairing the
@@ -29,9 +30,11 @@ export function CoLivingSection() {
         </div>
       </div>
       <img
-        src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=1600&q=80&fit=crop"
+        src={colivingPhoto}
         alt={t("home.coliving.image_alt")}
         className="h-64 w-full border-t-2 border-border object-cover md:h-[26rem]"
+        width={1600}
+        height={1067}
         loading="lazy"
       />
     </section>

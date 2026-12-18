@@ -1,5 +1,5 @@
 import { existsSync, statSync } from "node:fs";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import { t } from "@nomadhome/shared";
@@ -39,7 +39,7 @@ describe("landing photographs are self-hosted", () => {
   });
 
   it.each(["coliving.webp", "workspace.webp"])("%s exists within the size budget", (file) => {
-    const path = fileURLToPath(new URL(`../../assets/landing/${file}`, import.meta.url));
+    const path = resolve(process.cwd(), "src/assets/landing", file);
     expect(existsSync(path)).toBe(true);
     expect(statSync(path).size).toBeLessThanOrEqual(MAX_BYTES);
   });
