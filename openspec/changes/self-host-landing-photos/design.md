@@ -40,20 +40,24 @@ Searched `apps/web`, `packages` and `openspec` (excluding archive) for `unsplash
 
 No Dockerfile or nginx config references an image host. A CSP `img-src` can be written later without these hosts.
 
-## D6. Provenance record (to be completed in task 2.1)
+## D6. Provenance record
 
-| Field         | Co-living photo                 | Workspace photo                    |
-| ------------- | ------------------------------- | ---------------------------------- |
-| Unsplash id   | `photo-1560184897-ae75f418493e` | `photo-1497366216548-37526070297c` |
-| File          | `coliving.webp`                 | `workspace.webp`                   |
-| Photographer  | TO CONFIRM                      | TO CONFIRM                         |
-| Photo page    | TO CONFIRM                      | TO CONFIRM                         |
-| Licence       | Unsplash License (expected)     | Unsplash License (expected)        |
-| Downloaded on | TO FILL                         | TO FILL                            |
+The two photos originally hot-linked (`photo-1560184897-ae75f418493e`, `photo-1497366216548-37526070297c`) could not be traced to an Unsplash photo page (the legacy ids return 404 and the API needs a key), so they are replaced by new photos. This change visibly alters the landing imagery. A third candidate ("Tres hombres usando MacBooks", Austin Distel, https://unsplash.com/es/fotos/tres-hombres-usando-macbooks-_S7-KX8geL0) was considered and rejected because three people are clearly identifiable and no release is shown.
 
-The architect could not resolve the photo pages (`unsplash.com/photos/<id>` returned 404 for the legacy ids), so the photographer names are not asserted here. Attribution is not required by the licence, but it is recorded for provenance and as a courtesy.
+| Field         | Co-living photo                                                                      | Workspace photo                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| File          | `coliving.webp` (1600x1067)                                                          | `workspace.webp` (1200x801)                                                                               |
+| Photographer  | Jonathan Borba (@jonathanborba)                                                      | Nastuh Abootalebi (@sunday_digital)                                                                       |
+| Photo page    | https://unsplash.com/es/fotos/sofa-seccional-blanco-en-la-sala-de-estar-eyZwrNbaCto  | https://unsplash.com/es/fotos/foto-de-la-mesa-de-comedor-y-las-sillas-dentro-de-la-habitacion-eHD8Y1Znfpk |
+| Published     | 19 Oct 2020                                                                          | 13 Jun 2017                                                                                               |
+| Licence text  | "Uso gratuito bajo la Licencia Unsplash" (free Unsplash License, no Unsplash+ badge) | "Uso gratuito bajo la Licencia Unsplash" (free Unsplash License, no Unsplash+ badge)                      |
+| CDN id        | `photo-1603111691889-364c9fc6d066`                                                   | `photo-1497366811353-6870744d04b2`                                                                        |
+| People        | none                                                                                 | none                                                                                                      |
+| Downloaded on | 2026-12-18                                                                           | 2026-12-18                                                                                                |
+
+Files were downloaded as 2400 px JPEGs from `images.unsplash.com` (the official download link is behind a bot challenge) and encoded with `cwebp -q 80`, resized to the target width with the aspect ratio kept (the old URLs also kept the ratio, so no crop is applied; the on-page crop comes from `object-cover`, centre position, which frames both photos well at 1440 and 360 px). Attribution is not required by the licence; it is recorded for provenance.
 
 ## Open decisions for the human
 
-1. Photographer, page URL and licence per photo: confirm in task 2.1 from the Unsplash photo pages (search by the legacy id, or by visual match). If a photo turns out to be Unsplash+ (not the free licence), or to show identifiable people without a clear release, stop and pick a replacement.
+1. Resolved: photographer, page, licence and people check done for the replacement photos (D6).
 2. Whether to credit the photographers visibly. Default: no on-page credit, provenance in this file only.

@@ -8,8 +8,8 @@ Two requirements are still open. `CoLivingSection.tsx` and `WorkspaceSection.tsx
 
 ## What Changes
 
-- The same two photos are downloaded, optimised and committed under `apps/web/src/assets/landing/`, and imported through Vite so the build hashes and serves them from our own origin.
-- Both `<img>` elements point at the imported local files. Alt text keys, sizing classes, crop and `loading="lazy"` stay as they are, so there is no visual change.
+- Two new photos replace the two hot-linked ones (the landing imagery changes visibly). They are downloaded, optimised and committed under `apps/web/src/assets/landing/`, and imported through Vite so the build hashes and serves them from our own origin.
+- Both `<img>` elements point at the imported local files. Alt text keys, sizing classes, crop and `loading="lazy"` stay as they are, so the layout is unchanged; only the pictures are different.
 - Both `<img>` elements gain intrinsic `width` and `height` attributes so the browser reserves the space before the file loads.
 - A source guard test fails if any file under `apps/web/src` references a remote image host again.
 - Photo ids, photographer and licence note are recorded in `design.md`.
@@ -34,7 +34,7 @@ None.
 
 ## Decisions
 
-- Option A, chosen by the user: keep the same two Unsplash photos and self-host them. The Unsplash License allows copying, modifying and distributing photos for commercial use without permission or attribution.
+- Revised by the human during implementation: the original two photos could not be traced to a photo page, so they are replaced by two Unsplash photos whose pages and free license were verified (see `design.md` D6), and self-hosted. The Unsplash License allows copying, modifying and distributing photos for commercial use without permission or attribution.
 - Files live in `apps/web/src/assets/landing/`, imported through Vite. See `design.md` for the rationale and the format choice.
 
 ## Risks & Mitigations
@@ -48,4 +48,4 @@ None.
 
 ## Rollout
 
-Single PR, no flag. The change is invisible to users apart from the missing third-party request.
+Single PR, no flag. Users see two different landing photos, and no third-party image request.
