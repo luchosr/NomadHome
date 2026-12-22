@@ -3,6 +3,7 @@ import { Arrow, Pictogram } from "@nomadhome/ui";
 import { WRAP, FIELD, WORKSPACE_FEATURES } from "./constants.js";
 import { SectionHeading } from "./SectionHeading.js";
 import { FeatureList } from "./FeatureList.js";
+import workspacePhoto from "../../assets/landing/workspace.webp";
 
 /** Panel stack: the photo panel, a route arrow down, then the checklist sign. */
 export function WorkspaceSection() {
@@ -24,9 +25,11 @@ export function WorkspaceSection() {
         <div className="flex flex-col items-stretch">
           <div className="border-2 border-border bg-surface">
             <img
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&fit=crop"
+              src={workspacePhoto}
               alt={t("home.workspace.image_alt")}
               className="aspect-[16/9] w-full object-cover"
+              width={1200}
+              height={801}
               loading="lazy"
             />
           </div>
