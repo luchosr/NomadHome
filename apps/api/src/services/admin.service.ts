@@ -12,7 +12,9 @@ export class AdminService {
 
   async disableUser(adminId: string, userId: string) {
     try {
-      return await this.repo.disableUser(userId, adminId);
+      const user = await this.repo.disableUser(userId, adminId);
+      if (user === null) throw new AdminTargetNotFoundError();
+      return user;
     } catch (err: unknown) {
       if (isPrismaNotFound(err)) throw new AdminTargetNotFoundError();
       throw err;

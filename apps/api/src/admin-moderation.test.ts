@@ -335,7 +335,10 @@ describe.skipIf(!hasDatabase)("PATCH /admin/users/:id/disable idempotency", () =
     const { host, adminToken, listing } = await seed();
 
     await disable(host.id, adminToken);
-    await prisma.listing.update({ where: { id: listing.id }, data: { status: "PUBLISHED" } });
+    await prisma.listing.update({
+      where: { id: listing.id },
+      data: { status: "PUBLISHED", disabledAt: null },
+    });
     const token = await prisma.refreshToken.create({
       data: {
         userId: host.id,
