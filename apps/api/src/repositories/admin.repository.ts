@@ -1,14 +1,20 @@
-import { prisma } from "@nomadhome/db";
+import { prisma, type PrismaNamespace } from "@nomadhome/db";
 
 export class AdminRepository {
   disableUser(userId: string, adminId: string) {
     const today = new Date();
     today.setUTCHours(0, 0, 0, 0);
     return prisma.$transaction(async (tx) => {
-      const user = await tx.user.update({
-        where: { id: userId },
+      // Atomic gate: only the transaction that flips disabledAt from null continues.
+      // Concurrent callers block on the row lock, re-check the predicate and get count 0.
+      const { count } = await tx.user.updateMany({
+        where: { id: userId, disabledAt: null },
         data: { disabledAt: new Date() },
       });
+      if (count === 0) {
+        // Already disabled (return as stored, no side effects) or missing (null).
+        return tx.user.findUnique({ where: { id: userId } });
+      }
 
       await tx.refreshToken.updateMany({
         where: { userId, revokedAt: null },
@@ -33,27 +39,40 @@ export class AdminRepository {
         select: { id: true },
       });
 
-      if (upcomingHostBookings.length > 0) {
-        await tx.bookingFlag.createMany({
-          data: upcomingHostBookings.map((b) => ({
-            bookingId: b.id,
-            reason: "HOST_DISABLED" as const,
-            adminId,
-          })),
-        });
-      }
-      if (upcomingGuestBookings.length > 0) {
-        await tx.bookingFlag.createMany({
-          data: upcomingGuestBookings.map((b) => ({
-            bookingId: b.id,
-            reason: "GUEST_DISABLED" as const,
-            adminId,
-          })),
-        });
-      }
+      await this.flagBookings(
+        tx,
+        upcomingHostBookings.map((b) => b.id),
+        "HOST_DISABLED",
+        adminId,
+      );
+      await this.flagBookings(
+        tx,
+        upcomingGuestBookings.map((b) => b.id),
+        "GUEST_DISABLED",
+        adminId,
+      );
 
-      return user;
+      return tx.user.findUniqueOrThrow({ where: { id: userId } });
     });
+  }
+
+  // Skips bookings that already carry a flag with the same reason (re-disable after re-enable).
+  private async flagBookings(
+    tx: PrismaNamespace.TransactionClient,
+    bookingIds: string[],
+    reason: "HOST_DISABLED" | "GUEST_DISABLED",
+    adminId: string,
+  ) {
+    if (bookingIds.length === 0) return;
+    const existing = await tx.bookingFlag.findMany({
+      where: { bookingId: { in: bookingIds }, reason },
+      select: { bookingId: true },
+    });
+    const flagged = new Set(existing.map((f) => f.bookingId));
+    const data = bookingIds
+      .filter((id) => !flagged.has(id))
+      .map((bookingId) => ({ bookingId, reason, adminId }));
+    if (data.length > 0) await tx.bookingFlag.createMany({ data });
   }
 
   enableUser(userId: string) {
